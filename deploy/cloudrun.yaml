@@ -1,0 +1,63 @@
+# Replace PROJECT_ID, REGION, INSTANCE, and SERVICE_ACCOUNT before use.
+# Requires an existing Cloud SQL PostgreSQL database with vector extension and initialized schema.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: omniops
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "3"
+        run.googleapis.com/cloudsql-instances: PROJECT_ID:REGION:INSTANCE
+    spec:
+      serviceAccountName: SERVICE_ACCOUNT@PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 8
+      timeoutSeconds: 120
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/omniops/app:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          env:
+            - name: APP_ENV
+              value: production
+            - name: ENGINE_MODE
+              value: gemini
+            - name: SEED_DEMO
+              value: "false"
+            - name: GEMINI_MODEL
+              value: gemini-3.5-flash-lite
+            - name: RETRIEVAL_SCORE_MARGIN
+              value: "0.05"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: omniops-database-url
+                  key: latest
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: omniops-jwt-secret
+                  key: latest
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: omniops-gemini-key
+                  key: latest
+          startupProbe:
+            httpGet:
+              path: /ready
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 12
+          livenessProbe:
+            httpGet:
+              path: /health
+            periodSeconds: 30

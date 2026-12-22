@@ -1,0 +1,249 @@
+{
+  "started_utc": "2026-12-22T09:50:00.467331+00:00",
+  "complete": true,
+  "engine": "gemini-configured",
+  "database": "temporary SQLite",
+  "results": [
+    {
+      "id": "en-order",
+      "language": "en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "Order ORD-1001: Orbit Wireless Headphones. Status: In transit. Estimated arrival: 3 business days after dispatch. [order:ORD-1001]",
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 57.62
+    },
+    {
+      "id": "en-return",
+      "language": "en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "Here is the relevant business policy:\n\nUnused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 2354.41
+    },
+    {
+      "id": "ta-order",
+      "language": "ta",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "ஆர்டர் ORD-1001: Orbit Wireless Headphones. நிலை: வழியில் உள்ளது. எதிர்பார்க்கப்படும் வருகை: அனுப்பிய பிறகு 3 வேலை நாட்கள். [order:ORD-1001]",
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 31.26
+    },
+    {
+      "id": "ta-return",
+      "language": "ta",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "தொடர்புடைய வணிகக் கொள்கை:\n\nதிருப்பி அனுப்புதல்: அசல் பேக்கிங்கில் உள்ள பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 1806.2
+    },
+    {
+      "id": "hi-order",
+      "language": "hi",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "ऑर्डर ORD-1002: Studio Desk Lamp। स्थिति: तैयार किया जा रहा है। डिलीवरी का अनुमान: भेजे जाने के 5 कार्यदिवस बाद। [order:ORD-1002]",
+      "cited_sources": [
+        "order:ORD-1002"
+      ],
+      "expected_sources": [
+        "order:ORD-1002"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 20.38
+    },
+    {
+      "id": "hi-return",
+      "language": "hi",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "संबंधित नीति के अनुसार:\n\nबिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 1937.48
+    },
+    {
+      "id": "te-order",
+      "language": "te",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "ఆర్డర్ ORD-1001: Orbit Wireless Headphones. స్థితి: రవాణాలో ఉంది. అంచనా డెలివరీ: పంపిన తర్వాత 3 పని రోజుల్లో. [order:ORD-1001]",
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 27.54
+    },
+    {
+      "id": "te-return",
+      "language": "te",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "సంబంధిత పాలసీ ప్రకారం:\n\nఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 1605.12
+    },
+    {
+      "id": "hinglish-order",
+      "language": "hi-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "Aapka order ORD-1001: Orbit Wireless Headphones. Abhi status: In transit. Pahunchne ka estimate: 3 business days after dispatch. [order:ORD-1001]",
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 20.28
+    },
+    {
+      "id": "hinglish-return",
+      "language": "hi-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "Yeh relevant business policy hai:\n\nReturn ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 3088.11
+    },
+    {
+      "id": "tanglish-order",
+      "language": "ta-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "Unga order ORD-1001 (Orbit Wireless Headphones) oda status: In transit. Expected delivery: 3 business days after dispatch. [order:ORD-1001]",
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 27.8
+    },
+    {
+      "id": "tanglish-return",
+      "language": "ta-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "Namma policy padi:\n\nOriginal packaging-la irukkura unused item-a delivery-la irundhu 30 days-kulla return pannalam. [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 1726.96
+    },
+    {
+      "id": "tenglish-order",
+      "language": "te-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "orders",
+      "answer": "Mee order ORD-1002 (Studio Desk Lamp) status: Processing. Expected delivery: 5 business days after dispatch. [order:ORD-1002]",
+      "cited_sources": [
+        "order:ORD-1002"
+      ],
+      "expected_sources": [
+        "order:ORD-1002"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 20.88
+    },
+    {
+      "id": "tenglish-return",
+      "language": "te-en",
+      "status": 200,
+      "outcome": "answered",
+      "route": "knowledge",
+      "answer": "Mana policy prakaaram:\n\nOriginal packaging lo unna unused item ni delivery ayina 30 rojullo return cheyochu. [5d4532fc-a3e3-4fb3-bedf-d2fa30595e0d]",
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "expected_facts_present": true,
+      "expected_source_present": true,
+      "latency_ms": 1732.95
+    }
+  ],
+  "limitations": "Synthetic examples. Some responses use source-backed fast paths. Not native-speaker review.",
+  "configured_model": "gemini-3.5-flash-lite",
+  "configured_embedding_model": "gemini-embedding-001"
+}

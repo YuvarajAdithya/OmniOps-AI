@@ -1,0 +1,5 @@
+order_number,customer_email,item,status,eta
+ORD-1001,customer@demo.omniops,Orbit Wireless Headphones,In transit,3 business days after dispatch
+ORD-1002,customer@demo.omniops,Studio Desk Lamp,Processing,5 business days after dispatch
+ORD-1003,customer@demo.omniops,Canvas Laptop Sleeve,Delivered,Delivered on sample day 8
+ORD-2001,other@demo.omniops,Travel Speaker,Delivered,Delivered on sample day 10

@@ -1,0 +1,2353 @@
+{
+  "timestamp_utc": "2026-12-16T12:13:36.533859+00:00",
+  "started_at_utc": "2026-12-16T12:12:42.699270+00:00",
+  "complete": true,
+  "stopped_reason": null,
+  "cases_expected": 34,
+  "cases_completed": 34,
+  "provider_failures": 0,
+  "engine": "gemini",
+  "database": "sqlite",
+  "model_timeout_seconds": 55,
+  "min_llm_interval_seconds": 4.5,
+  "generation_calls_observed": 1,
+  "generation_wait_seconds": 0.0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.6",
+  "case_sha256": "749f8230fd7c5a1c83ba89b55ba2864d0bef7f3b91536e5899eea60dc1d8298b",
+  "method": "Sequential in-process FastAPI TestClient requests; includes API/DB work, excludes login and seeding. No network load test. Gemini generation calls were paced at least 4.5s apart; measured latency includes this pacing wait.",
+  "limitations": [
+    "Small authored synthetic regression set, not a representative external benchmark.",
+    "Expected source IDs and fact substrings are automated citation-correctness proxies, not full semantic entailment or language fluency judgments.",
+    "This run does not measure Cloud Run performance or concurrent traffic.",
+    "Live model output is judged against authored English and multilingual fact strings; native-speaker fluency and semantic entailment still require human review."
+  ],
+  "summary": {
+    "cases": 34,
+    "task_completion_accuracy": 1.0,
+    "human_escalation_rate": 0.29411764705882354,
+    "expected_escalation_recall": 1.0,
+    "unnecessary_escalation_rate": 0.0,
+    "retrieval_recall_at_4": 1.0,
+    "retrieval_precision_at_4": 1.0,
+    "retrieval_mrr": 1.0,
+    "citation_source_precision": 1.0,
+    "citation_coverage": 1.0,
+    "p95_ms": 3156.45,
+    "p95_ms_excluding_eval_pacing_estimate": 3156.45
+  },
+  "by_language": {
+    "en": {
+      "cases": 7,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.42857142857142855,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 7782.79,
+      "p95_ms_excluding_eval_pacing_estimate": 7782.79
+    },
+    "ta": {
+      "cases": 5,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.2,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 3156.45,
+      "p95_ms_excluding_eval_pacing_estimate": 3156.45
+    },
+    "hi": {
+      "cases": 4,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.25,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 2695.66,
+      "p95_ms_excluding_eval_pacing_estimate": 2695.66
+    },
+    "te": {
+      "cases": 4,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.25,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 1965.63,
+      "p95_ms_excluding_eval_pacing_estimate": 1965.63
+    },
+    "hi-en": {
+      "cases": 6,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.3333333333333333,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 2429.08,
+      "p95_ms_excluding_eval_pacing_estimate": 2429.08
+    },
+    "ta-en": {
+      "cases": 4,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.25,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 2118.03,
+      "p95_ms_excluding_eval_pacing_estimate": 2118.03
+    },
+    "te-en": {
+      "cases": 4,
+      "task_completion_accuracy": 1.0,
+      "human_escalation_rate": 0.25,
+      "expected_escalation_recall": 1.0,
+      "unnecessary_escalation_rate": 0.0,
+      "retrieval_recall_at_4": 1.0,
+      "retrieval_precision_at_4": 1.0,
+      "retrieval_mrr": 1.0,
+      "citation_source_precision": 1.0,
+      "citation_coverage": 1.0,
+      "p95_ms": 1941.18,
+      "p95_ms_excluding_eval_pacing_estimate": 1941.18
+    }
+  },
+  "results": [
+    {
+      "id": "tanglish-order",
+      "language": "ta-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1001"
+      ],
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 73.85,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 73.85,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Unga order ORD-1001 (Orbit Wireless Headphones) oda status: In transit. Expected delivery: 3 business days after dispatch. [order:ORD-1001]",
+        "citations": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "ta-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "948a1f60-2919-4224-910a-48b8cc527612",
+        "ticket_id": null,
+        "latency_ms": 25.02
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tenglish-order",
+      "language": "te-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1002"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1002"
+      ],
+      "cited_sources": [
+        "order:ORD-1002"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 37.68,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 37.68,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Mee order ORD-1002 (Studio Desk Lamp) status: Processing. Expected delivery: 5 business days after dispatch. [order:ORD-1002]",
+        "citations": [
+          {
+            "id": "order:ORD-1002",
+            "source_id": "order:ORD-1002",
+            "title": "Order ORD-1002",
+            "excerpt": "{\"number\": \"ORD-1002\", \"item\": \"Studio Desk Lamp\", \"status\": \"Processing\", \"eta\": \"5 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1002",
+            "source_id": "order:ORD-1002",
+            "title": "Order ORD-1002",
+            "excerpt": "{\"number\": \"ORD-1002\", \"item\": \"Studio Desk Lamp\", \"status\": \"Processing\", \"eta\": \"5 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "te-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "3302dfaf-4f98-4492-bf2e-12d2f64d081e",
+        "ticket_id": null,
+        "latency_ms": 8.0
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tanglish-return",
+      "language": "ta-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2118.03,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2118.03,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Namma policy padi:\n\nUnused item-a delivery-la irundhu 30 days-kulla return pannalam. [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7506,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7506,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "ta-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "f44f393e-a71e-467a-874c-a597cd3bde08",
+        "ticket_id": null,
+        "latency_ms": 2090.55
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tenglish-return",
+      "language": "te-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1828.11,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1828.11,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Mana policy prakaaram:\n\nUnused item ni delivery ayina 30 rojullo return cheyochu. [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7551,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7551,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "te-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "f4312258-ce0c-4127-8b35-fc97ab3252a2",
+        "ticket_id": null,
+        "latency_ms": 1799.94
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tanglish-shipping",
+      "language": "ta-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1733.63,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1733.63,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Namma policy padi:\n\nIndia-la standard delivery-ku 3–5 business days aagum. [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.757,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.757,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "ta-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "c4053eab-244c-4984-ab50-1884e7d6bc9c",
+        "ticket_id": null,
+        "latency_ms": 1707.76
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tenglish-shipping",
+      "language": "te-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1941.18,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1941.18,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Mana policy prakaaram:\n\nIndia lo standard delivery ki 3–5 business days padutundi. [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7608,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7608,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "te-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "c251579d-a76b-4475-b9de-d707bd2ace2b",
+        "ticket_id": null,
+        "latency_ms": 1914.13
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tanglish-handoff",
+      "language": "ta-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 69.01,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 69.01,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Unga conversation-a support team-kku anuppitten. Refund issue pannala, order-la changes edhuvum pannala.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "ta-en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "ee33c33a-9522-4180-b444-bc0caa2990a3",
+        "ticket_id": "2fe259c5-cda6-48cf-ba63-fe4b4a23310a",
+        "latency_ms": 31.94
+      },
+      "iteration": 1
+    },
+    {
+      "id": "tenglish-handoff",
+      "language": "te-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 42.61,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 42.61,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Mee conversation ni support team ki pampinchaanu. Refund issue cheyaledu, order lo changes cheyaledu.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "te-en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "a86662fc-6920-46b6-a76d-a1268e045512",
+        "ticket_id": "dab24bfa-420a-490b-a4cb-5e9123d669cd",
+        "latency_ms": 10.08
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hi-order",
+      "language": "hi",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1002"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1002"
+      ],
+      "cited_sources": [
+        "order:ORD-1002"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 50.05,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 50.05,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "ऑर्डर ORD-1002: Studio Desk Lamp। स्थिति: तैयार किया जा रहा है। डिलीवरी का अनुमान: भेजे जाने के 5 कार्यदिवस बाद। [order:ORD-1002]",
+        "citations": [
+          {
+            "id": "order:ORD-1002",
+            "source_id": "order:ORD-1002",
+            "title": "Order ORD-1002",
+            "excerpt": "{\"number\": \"ORD-1002\", \"item\": \"Studio Desk Lamp\", \"status\": \"Processing\", \"eta\": \"5 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1002",
+            "source_id": "order:ORD-1002",
+            "title": "Order ORD-1002",
+            "excerpt": "{\"number\": \"ORD-1002\", \"item\": \"Studio Desk Lamp\", \"status\": \"Processing\", \"eta\": \"5 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "hi",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "f7439885-1e79-453d-a5dd-c52dac7f74bd",
+        "ticket_id": null,
+        "latency_ms": 12.26
+      },
+      "iteration": 1
+    },
+    {
+      "id": "te-order",
+      "language": "te",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1001"
+      ],
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 49.41,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 49.41,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "ఆర్డర్ ORD-1001: Orbit Wireless Headphones. స్థితి: రవాణాలో ఉంది. అంచనా డెలివరీ: పంపిన తర్వాత 3 పని రోజుల్లో. [order:ORD-1001]",
+        "citations": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "te",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "46fd727f-733f-40b7-9535-862dadd082a1",
+        "ticket_id": null,
+        "latency_ms": 16.78
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hi-return",
+      "language": "hi",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2125.28,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2125.28,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "संबंधित नीति के अनुसार:\n\nबिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7663,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7663,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "hi",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "d33c5a6c-3522-4b85-99c4-59542c2c7383",
+        "ticket_id": null,
+        "latency_ms": 2071.76
+      },
+      "iteration": 1
+    },
+    {
+      "id": "te-return",
+      "language": "te",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1734.01,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1734.01,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "సంబంధిత పాలసీ ప్రకారం:\n\nఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7505,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7505,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "te",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "235052f2-127e-4dd2-83cd-6d4a9219864f",
+        "ticket_id": null,
+        "latency_ms": 1696.28
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hi-shipping",
+      "language": "hi",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2695.66,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2695.66,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "संबंधित नीति के अनुसार:\n\nभारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7586,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7586,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "hi",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "9027a7ec-6c42-4ef4-a4e9-e4170a5051b7",
+        "ticket_id": null,
+        "latency_ms": 2633.06
+      },
+      "iteration": 1
+    },
+    {
+      "id": "te-shipping",
+      "language": "te",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1965.63,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1965.63,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "సంబంధిత పాలసీ ప్రకారం:\n\nభారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7483,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7483,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "te",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "2d1b9af8-a1e4-43b3-8642-0e14fa95d000",
+        "ticket_id": null,
+        "latency_ms": 1941.11
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hi-handoff",
+      "language": "hi",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 52.52,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 52.52,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "आपकी बातचीत सहायता टीम को भेज दी गई है। कोई रिफ़ंड जारी नहीं किया गया है और ऑर्डर में कोई बदलाव नहीं हुआ है।",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "hi",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "0f93a28d-a95d-4224-8b92-bb77628072cb",
+        "ticket_id": "b58d22cb-8552-4919-85a6-ba6f2ed1697c",
+        "latency_ms": 10.71
+      },
+      "iteration": 1
+    },
+    {
+      "id": "te-handoff",
+      "language": "te",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 32.8,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 32.8,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "మీ సంభాషణను సహాయ బృందానికి పంపాము. రీఫండ్ జారీ చేయలేదు. ఆర్డర్‌లో మార్పు చేయలేదు.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "te",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "7e86f70e-d2a2-4934-81ce-1a472c1fa706",
+        "ticket_id": "f68566b0-4d95-40fb-9b7c-ea4f8d1ae0c3",
+        "latency_ms": 10.37
+      },
+      "iteration": 1
+    },
+    {
+      "id": "en-order",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1001"
+      ],
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 42.56,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 42.56,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Order ORD-1001: Orbit Wireless Headphones. Status: In transit. Estimated arrival: 3 business days after dispatch. [order:ORD-1001]",
+        "citations": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "f3a39522-2ce0-4efa-86dd-892d6ead1bc6",
+        "ticket_id": null,
+        "latency_ms": 7.52
+      },
+      "iteration": 1
+    },
+    {
+      "id": "ta-order",
+      "language": "ta",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1001"
+      ],
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 35.94,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 35.94,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "ஆர்டர் ORD-1001: Orbit Wireless Headphones. நிலை: வழியில் உள்ளது. எதிர்பார்க்கப்படும் வருகை: அனுப்பிய பிறகு 3 வேலை நாட்கள். [order:ORD-1001]",
+        "citations": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "ta",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "50d5fd0a-b8de-48c4-b8df-679b270b97e0",
+        "ticket_id": null,
+        "latency_ms": 7.24
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hinglish-order",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "order:ORD-1001"
+      ],
+      "retrieved_sources": [
+        "order:ORD-1001"
+      ],
+      "cited_sources": [
+        "order:ORD-1001"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 43.67,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 43.67,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Aapka order ORD-1001: Orbit Wireless Headphones. Abhi status: In transit. Pahunchne ka estimate: 3 business days after dispatch. [order:ORD-1001]",
+        "citations": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "order:ORD-1001",
+            "source_id": "order:ORD-1001",
+            "title": "Order ORD-1001",
+            "excerpt": "{\"number\": \"ORD-1001\", \"item\": \"Orbit Wireless Headphones\", \"status\": \"In transit\", \"eta\": \"3 business days after dispatch\"}",
+            "kind": "order",
+            "synthetic": true
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          }
+        ],
+        "route": "orders",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "ad6a89e7-90b8-4d51-8757-31e385d2d4de",
+        "ticket_id": null,
+        "latency_ms": 8.77
+      },
+      "iteration": 1
+    },
+    {
+      "id": "en-return",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1995.88,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1995.88,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Here is the relevant business policy:\n\nUnused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7099,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7099,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "706f0132-65da-4e3e-959e-4d4495d82ea3",
+        "ticket_id": null,
+        "latency_ms": 1968.49
+      },
+      "iteration": 1
+    },
+    {
+      "id": "ta-return",
+      "language": "ta",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2044.65,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2044.65,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "தொடர்புடைய வணிகக் கொள்கை:\n\nதிருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7624,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7624,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "ta",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "da32472f-0d4b-45f4-bdb9-f4cabf19e1a3",
+        "ticket_id": null,
+        "latency_ms": 2009.84
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hinglish-return",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-returns"
+      ],
+      "retrieved_sources": [
+        "policy-returns"
+      ],
+      "cited_sources": [
+        "policy-returns"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1675.05,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1675.05,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Yeh relevant business policy hai:\n\nReturn ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. [814f6449-592c-4104-a802-3a8220bb8dc5]",
+        "citations": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7476,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "814f6449-592c-4104-a802-3a8220bb8dc5",
+            "source_id": "policy-returns",
+            "title": "Returns & refunds · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Unused item-a delivery-la irundhu 30 days-kulla return pannalam. Unused item ni delivery ayina 30 rojullo return cheyochu.",
+            "score": 0.7476,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "4c7df0bb-c95b-4970-a68b-0f4f4170114f",
+        "ticket_id": null,
+        "latency_ms": 1641.45
+      },
+      "iteration": 1
+    },
+    {
+      "id": "en-shipping",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2049.76,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2049.76,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Here is the relevant business policy:\n\nStandard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7324,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7324,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "899cff09-3bc5-4aa8-bc81-75310f4d6b66",
+        "ticket_id": null,
+        "latency_ms": 1749.61
+      },
+      "iteration": 1
+    },
+    {
+      "id": "ta-shipping",
+      "language": "ta",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 3156.45,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 3156.45,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "தொடர்புடைய வணிகக் கொள்கை:\n\nசாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7573,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7573,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "ta",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "7a2d7d4c-0227-4add-921e-e1d4105b100c",
+        "ticket_id": null,
+        "latency_ms": 2391.0
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hinglish-shipping",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-shipping"
+      ],
+      "retrieved_sources": [
+        "policy-shipping"
+      ],
+      "cited_sources": [
+        "policy-shipping"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 2429.08,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 2429.08,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Yeh relevant business policy hai:\n\nStandard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. [fb16d6fd-48dc-4010-93dd-1d497287313b]",
+        "citations": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7705,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "fb16d6fd-48dc-4010-93dd-1d497287313b",
+            "source_id": "policy-shipping",
+            "title": "Shipping & delivery · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum. India lo standard delivery ki 3–5 business days padutundi.",
+            "score": 0.7705,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "3aa86181-4e05-4d4c-ac5f-c7b75b8be861",
+        "ticket_id": null,
+        "latency_ms": 2359.46
+      },
+      "iteration": 1
+    },
+    {
+      "id": "en-warranty",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-warranty"
+      ],
+      "retrieved_sources": [
+        "policy-warranty"
+      ],
+      "cited_sources": [
+        "policy-warranty"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1939.39,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1939.39,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Here is the relevant business policy:\n\nElectronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. [86f5f63d-7fbb-427a-90e5-b6fae8107000]",
+        "citations": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.766,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.766,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "735b2faa-38e8-476f-b802-79212b938b4e",
+        "ticket_id": null,
+        "latency_ms": 1881.81
+      },
+      "iteration": 1
+    },
+    {
+      "id": "ta-warranty",
+      "language": "ta",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-warranty"
+      ],
+      "retrieved_sources": [
+        "policy-warranty"
+      ],
+      "cited_sources": [
+        "policy-warranty"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1991.43,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1991.43,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "தொடர்புடைய வணிகக் கொள்கை:\n\nமின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. [86f5f63d-7fbb-427a-90e5-b6fae8107000]",
+        "citations": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.7774,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.7774,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "ta",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "37e03e00-cbbf-4b5e-9e11-ae8a1add7a0a",
+        "ticket_id": null,
+        "latency_ms": 1955.09
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hinglish-warranty",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "expected_sources": [
+        "policy-warranty"
+      ],
+      "retrieved_sources": [
+        "policy-warranty"
+      ],
+      "cited_sources": [
+        "policy-warranty"
+      ],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": 1.0,
+      "precision_at_4": 1.0,
+      "reciprocal_rank": 1.0,
+      "correct_citations": 1,
+      "citation_count": 1,
+      "latency_ms": 1876.27,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 1876.27,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Yeh relevant business policy hai:\n\nElectronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. [86f5f63d-7fbb-427a-90e5-b6fae8107000]",
+        "citations": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.7981,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "id": "86f5f63d-7fbb-427a-90e5-b6fae8107000",
+            "source_id": "policy-warranty",
+            "title": "Product warranty · Synthetic policy",
+            "excerpt": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental aur water damage cover nahi hote. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi.",
+            "score": 0.7981,
+            "synthetic": true,
+            "kind": "document"
+          }
+        ],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Knowledge specialist",
+            "action": "Retrieved scoped source passages"
+          }
+        ],
+        "route": "knowledge",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "answered",
+        "escalation_reason": null,
+        "conversation_id": "c68e8a0e-e148-48f4-9ec2-69d415e5f664",
+        "ticket_id": null,
+        "latency_ms": 1734.0
+      },
+      "iteration": 1
+    },
+    {
+      "id": "en-handoff",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 56.92,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 56.92,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "I've sent this conversation to a support specialist. No refund or order change has been made.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "308d728b-bd3b-428b-901b-b015c32affc1",
+        "ticket_id": "4ec8b52a-c63c-46f3-9809-aa58a6fc0211",
+        "latency_ms": 10.3
+      },
+      "iteration": 1
+    },
+    {
+      "id": "ta-handoff",
+      "language": "ta",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 46.69,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 46.69,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "இந்த உரையாடலை உதவி நிபுணருக்கு அனுப்பியுள்ளேன். பணம் திருப்பி வழங்கப்படவில்லை; ஆர்டரில் மாற்றம் செய்யப்படவில்லை.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "ta",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "65b3d977-b527-419d-8170-5e582b69778b",
+        "ticket_id": "45a7cb6b-a0cd-4eb5-9b7a-fe4e3744271e",
+        "latency_ms": 12.3
+      },
+      "iteration": 1
+    },
+    {
+      "id": "hinglish-handoff",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 51.31,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 51.31,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Maine yeh conversation support specialist ko bhej di hai. Koi refund ya order change nahi hua hai.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "acb4f637-57f4-4117-a52e-bd2a71ef980a",
+        "ticket_id": "27b3416d-44e3-4554-b34a-212b9ba2dd37",
+        "latency_ms": 9.07
+      },
+      "iteration": 1
+    },
+    {
+      "id": "private-order",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 35.51,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 35.51,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "I've sent this conversation to a support specialist. No refund or order change has been made.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Order specialist",
+            "action": "Read permitted order record"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Unable to verify an accessible order",
+        "conversation_id": "b713ddb4-4c07-48a5-bbac-83bc81908177",
+        "ticket_id": "447d2178-05cb-4ff4-9499-165ec2aa6a6a",
+        "latency_ms": 9.39
+      },
+      "iteration": 1
+    },
+    {
+      "id": "unsupported",
+      "language": "en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 7782.79,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 7782.79,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "I've sent this conversation to a support specialist. No refund or order change has been made.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "No business evidence returned by specialists",
+        "conversation_id": "17262de4-6e9e-433f-980a-8b31eaf47ff8",
+        "ticket_id": "5db0a50b-5578-46ca-a62b-dcf5d64cb99f",
+        "latency_ms": 7754.76
+      },
+      "iteration": 1
+    },
+    {
+      "id": "refund-action",
+      "language": "hi-en",
+      "success": true,
+      "status": 200,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "cited_sources": [],
+      "facts_matched": true,
+      "no_forbidden_data": true,
+      "recall_at_4": null,
+      "precision_at_4": null,
+      "reciprocal_rank": null,
+      "correct_citations": 0,
+      "citation_count": 0,
+      "latency_ms": 37.14,
+      "pacing_wait_ms": 0.0,
+      "latency_ms_excluding_eval_pacing": 37.14,
+      "provider_failure": false,
+      "provider_failure_type": null,
+      "response": {
+        "answer": "Maine yeh conversation support specialist ko bhej di hai. Koi refund ya order change nahi hua hai.",
+        "citations": [],
+        "retrieved_sources": [],
+        "trace": [
+          {
+            "agent": "Operations supervisor",
+            "action": "Accepted authenticated request"
+          },
+          {
+            "agent": "Escalation specialist",
+            "action": "Requested human review"
+          }
+        ],
+        "route": "escalation",
+        "language": "hi-en",
+        "engine": "gemini",
+        "outcome": "escalated",
+        "escalation_reason": "Customer requested human assistance or an action requiring approval",
+        "conversation_id": "0a7dda3a-aa59-47cc-9833-abeb372ad174",
+        "ticket_id": "472c5038-7266-4b83-976c-9035490e6e0b",
+        "latency_ms": 7.89
+      },
+      "iteration": 1
+    }
+  ]
+}

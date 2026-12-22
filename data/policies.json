@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "policy-returns",
+    "title": "Returns & refunds · Synthetic policy",
+    "language": "en",
+    "text": "SYNTHETIC SAMPLE POLICY. Unused items in their original packaging can be returned within 30 days of delivery. Refunds are processed in 5–7 business days after inspection. Damaged items must be reported within 48 hours. A support specialist must approve every refund; the assistant cannot issue money. திருப்பி அனுப்புதல்: அசல் பேக்கிங்கில் உள்ள பயன்படுத்தாத பொருளை டெலிவரியிலிருந்து 30 நாட்களுக்குள் திருப்பி அனுப்பலாம். ஆய்வுக்குப் பிறகு 5–7 வேலை நாட்களில் பணம் திரும்ப வழங்கப்படும். Return ke liye delivery ke 30 din ke andar unused item original packaging mein hona chahiye. Refund inspection ke baad 5–7 working days leta hai. बिना इस्तेमाल का सामान मूल पैकिंग में डिलीवरी के 30 दिनों के भीतर वापस कर सकते हैं। जाँच के बाद रिफ़ंड में 5–7 कार्यदिवस लगते हैं। ఉపయోగించని వస్తువును అసలు ప్యాకింగ్‌లో డెలివరీ తర్వాత 30 రోజుల్లో తిరిగి ఇవ్వవచ్చు. తనిఖీ తర్వాత రీఫండ్‌కు 5–7 పని రోజులు పడుతుంది. Original packaging-la irukkura unused item-a delivery-la irundhu 30 days-kulla return pannalam. Original packaging lo unna unused item ni delivery ayina 30 rojullo return cheyochu.",
+    "previous_sha256": [
+      "a33265d4d244ab727873b69a620546d223f57cd1cadec4384d762f64b66ad848",
+      "a1321953ad89c21e4b7229cdd737fa822f64d133b33b45983bdc924f5352c538",
+      "c045f8c9c441a59a025c6bed2123206a04eb2208d5ddd2a1518f8add039a25b8"
+    ]
+  },
+  {
+    "source_id": "policy-shipping",
+    "title": "Shipping & delivery · Synthetic policy",
+    "language": "en",
+    "text": "SYNTHETIC SAMPLE POLICY. Standard shipping takes 3–5 business days within India. Express shipping takes 1–2 business days where available. Orders above INR 999 qualify for free standard shipping. An individual order's estimated arrival is available in the order record. சாதாரண டெலிவரி இந்தியாவில் 3–5 வேலை நாட்கள் ஆகும். INR 999க்கு மேல் சாதாரண டெலிவரி இலவசம். Standard delivery India mein 3–5 working days leti hai. INR 999 se upar standard shipping free hai. भारत में सामान्य डिलीवरी में 3–5 कार्यदिवस लगते हैं। INR 999 से अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। భారతదేశంలో సాధారణ డెలివరీకి 3–5 పని రోజులు పడుతుంది. INR 999 కంటే ఎక్కువ విలువైన ఆర్డర్లకు సాధారణ డెలివరీ ఉచితం. India-la standard delivery-ku 3–5 business days aagum, INR 999-ku mela orders-ku standard shipping free. India lo standard delivery ki 3–5 business days padutundi, INR 999 kante ekkuva orders ki standard shipping free.",
+    "previous_sha256": [
+      "88b2cf35fdaa1f3eb19ef30ab5667f7ca1f02e61746290ab21e5063faadabdc9",
+      "f7ffb67a923ac9ea192edb3d67a3825a09a300c169d64479f799b1c53988df55",
+      "fa5b9fb79b53e153bbe1e9fb6ad85e6a496cf441461e9173a1c7cb46ce5a056a",
+      "3a791f2d2ec8e4a9b3aabf0567ddcef4f9eb9c7ad3ef10e56b39f9f21f9392bc"
+    ]
+  },
+  {
+    "source_id": "policy-warranty",
+    "title": "Product warranty · Synthetic policy",
+    "language": "en",
+    "text": "SYNTHETIC SAMPLE POLICY. Electronics include a 12-month limited warranty against manufacturing defects. Accidental damage, water damage and normal wear are excluded. Keep your order number for warranty claims. மின்னணு பொருட்களுக்கு உற்பத்தி குறைபாடுகளுக்கு 12 மாத உத்தரவாதம் உண்டு. விபத்து, நீர் சேதம் மற்றும் சாதாரண தேய்மானம் இதில் அடங்காது. உத்தரவாதக் கோரிக்கைக்கு ஆர்டர் எண்ணை வைத்திருங்கள். Electronics par manufacturing defects ke liye 12 mahine ki limited warranty hai. Accidental damage, water damage aur normal wear cover nahi hote. Claim ke liye order number sambhal kar rakhein. इलेक्ट्रॉनिक सामान पर निर्माण दोषों के लिए 12 महीने की वारंटी है। दुर्घटना या पानी से हुए नुकसान पर वारंटी लागू नहीं होती। ఎలక్ట్రానిక్ వస్తువుల తయారీ లోపాలకు 12 నెలల వారంటీ ఉంటుంది. ప్రమాదం లేదా నీటి వల్ల కలిగిన నష్టానికి వారంటీ వర్తించదు. Electronics-la manufacturing defects-ku 12 maasam limited warranty irukku, accident, water damage, normal wear cover aagathu. Claim panna order number-a vechukkonga. Electronics lo manufacturing defects ki 12 nelalu limited warranty undi, accident, water damage, normal wear cover kavu. Claim kosam order number daggara pettukondi.",
+    "previous_sha256": [
+      "80557e3edcacfbf8afc131dab2b8a69a1764a994ad7775b00f3c687d9053a4d2",
+      "8a732a5202355253e10734b4f99347cc965dffa47a5e28e445eac2993c0eeaab",
+      "43750228e09fdb98c7f16ca188128ef3e3c23f84e57df3beb9ebe918fd25e0ad",
+      "ea2fc97b26d333451428c6360d27795d64f521f95a80d2be34cef70e66211115"
+    ]
+  },
+  {
+    "source_id": "policy-cancellation",
+    "title": "Cancellations · Synthetic policy",
+    "language": "en",
+    "text": "SYNTHETIC SAMPLE POLICY. Cancellation requests can be reviewed only before an order is shipped. Once shipped, use the return process after delivery. A human support specialist must confirm any cancellation. அனுப்புவதற்கு முன் மட்டுமே ரத்து கோரிக்கையை பரிசீலிக்க முடியும். Order ship hone se pehle cancellation request review ho sakti hai. Cancellation ko support specialist confirm karega. ऑर्डर भेजने से पहले ही उसे रद्द करने के अनुरोध पर विचार हो सकता है। रद्द करने की पुष्टि सहायता टीम करती है। ఆర్డర్ పంపకముందే రద్దు అభ్యర్థనను పరిశీలించవచ్చు. రద్దును సహాయ బృందం నిర్ధారించాలి. Order ship aaguradhukku munnaadi mattum cancellation request review panna mudiyuma nu support team check pannuvaanga. Order ship avvakamunde cancellation request review cheyochu, support team confirmation kavali.",
+    "previous_sha256": [
+      "916b9d1713d893794b9f24275138e3da63803bbb9aea869b2cb62c99f780819c",
+      "53b5d2f79d0aeba62071c13c5d5f645649a3fc6cdfd7f84ed9563060ac4210f0"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-22T09:58:40.154492+00:00",
+  "engine": "demo",
+  "database": "temporary SQLite",
+  "transport": "in-process TestClient",
+  "complete": true,
+  "steps": [
+    "Customer received a cited order status",
+    "Customer received a cited return policy",
+    "Human handoff created a support ticket",
+    "Customer received the support reply",
+    "Support resolved the ticket"
+  ]
+}

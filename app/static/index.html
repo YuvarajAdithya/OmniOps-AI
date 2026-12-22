@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131c32"><title>OmniOps AI · Operations workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/static/omniops.svg">
+  <link rel="stylesheet" href="/static/styles.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<div id="login" class="login-page">
+  <section class="login-story"><a class="brand" href="/"><span class="brand-mark">o</span> omniops<span class="brand-ai">AI</span></a>
+    <div><p class="eyebrow">ONE WORKSPACE. EVERY CONVERSATION.</p><h1>Good support.<br>In every language.</h1><p class="lead">Bring your business knowledge, customer workflows, and specialist agents together.</p>
+    <div class="language-pills"><span>English</span><span lang="ta">தமிழ்</span><span lang="hi">हिन्दी</span><span lang="te">తెలుగు</span><span>Hinglish</span><span>Tanglish</span><span>Tenglish</span></div></div>
+    <p class="story-footer">Grounded in your data. Connected to your team.</p>
+  </section>
+  <section class="login-panel"><div class="login-card"><span class="small-label">OPERATIONS WORKSPACE</span><h2>Welcome to OmniOps</h2><p class="muted">Sign in to your business workspace.</p>
+    <form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="login-submit">Sign in</button><p id="login-error" class="error" role="alert"></p></form>
+    <div id="demo-login" hidden><div class="divider">EXPLORE THE SYNTHETIC DEMO</div><div class="persona-buttons"><button data-persona="customer">Customer</button><button data-persona="agent">Support agent</button><button data-persona="admin">Admin</button></div><p class="fine">Select a role to fill the sample credentials. All names, orders, and policies are fictional.</p></div>
+  </div></section>
+</div>
+<div id="workspace" class="workspace" hidden>
+  <aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">o</span> omniops<span class="brand-ai">AI</span></a>
+    <div class="workspace-label"><span class="workspace-avatar">O</span><div><strong id="business-name">Your business</strong><span>Operations workspace</span></div></div>
+    <p class="nav-label">WORKSPACE</p><nav aria-label="Main navigation">
+      <button class="nav-button active" data-view="assistant"><span>◈</span> AI workspace</button>
+      <button class="nav-button" data-view="orders"><span>▤</span> Orders</button>
+      <button class="nav-button" data-view="knowledge"><span>▥</span> Knowledge</button>
+      <button class="nav-button" data-view="requests"><span>✉</span> My requests <small id="requests-unread" class="unread-badge" hidden></small></button>
+      <button class="nav-button staff-only" data-view="tickets"><span>◎</span> Human queue <small id="tickets-unread" class="unread-badge" hidden></small></button>
+      <button class="nav-button staff-only" data-view="insights"><span>▥</span> Insights</button>
+    </nav>
+    <div class="history-heading"><p class="nav-label">RECENT CONVERSATIONS</p><button id="new-chat" class="icon-button" aria-label="New conversation">+</button></div><div id="history" class="history-list"></div>
+    <div class="sidebar-bottom"><div class="agent-note"><span class="agent-dot"></span><div><strong>Specialists, working together</strong><p>Orders · Knowledge · Escalation</p></div></div><div class="profile"><span id="avatar" class="avatar">A</span><div><strong id="profile-name"></strong><span id="profile-role"></span></div><button id="logout" class="icon-button" aria-label="Sign out">⏻</button></div></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><span class="breadcrumb">Workspace / </span><strong id="view-title">AI workspace</strong></div><div class="topbar-right"><span id="mode-badge" class="badge"></span><span class="badge subtle">7 language options</span></div></header>
+    <div id="demo-banner" class="demo-banner" hidden><span>◉</span><p><strong>Offline demo</strong> · Deterministic responses with synthetic data. Gemini is not connected.</p></div>
+    <section id="assistant-view" class="view assistant-layout"><div class="conversation-panel"><div class="conversation-heading"><div><p class="eyebrow">YOUR OPERATIONS COPILOT</p><h2>How can we help today?</h2></div><button id="clear-chat" class="secondary small">New conversation</button></div>
+      <div id="messages" class="messages" aria-live="polite"><div id="welcome" class="welcome"><div class="welcome-symbol">✳</div><h3>A little context. The right specialist.</h3><p>Ask about an order or a policy. Get an answer you can trace back to its source.</p><div class="suggestion-grid"><button data-prompt="Where is my order ORD-1001?"><span>▤</span><strong>Track an order</strong><small>Where is ORD-1001?</small></button><button data-prompt="What is your return policy?"><span>▥</span><strong>Understand a policy</strong><small>What can I return?</small></button><button data-prompt="எனது ஆர்டர் ORD-1001 எங்கே?"><span>அ</span><strong lang="ta">தமிழில் கேளுங்கள்</strong><small lang="ta">எனது ஆர்டர் எங்கே?</small></button><button data-prompt="Mujhe support specialist chahiye"><span>◎</span><strong>Talk to a person</strong><small>Get help from your team</small></button></div></div></div>
+      <form id="chat-form" class="composer"><label class="sr-only" for="message">Your message</label><textarea id="message" rows="2" maxlength="4000" placeholder="Ask about an order, a policy, or an issue…" required></textarea><div class="composer-bottom"><label class="language-select">Reply in <select id="language" aria-label="Reply language"><option value="auto">Auto-detect</option><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="hi-en">Hinglish</option><option value="ta-en">Tanglish</option><option value="te-en">Tenglish</option></select></label><button id="send" class="primary" type="submit">Send message</button></div></form><p class="composer-note">Answers include source evidence. Sensitive actions are reviewed by a person.</p>
+    </div><aside class="context-panel"><div class="context-title"><span>CONVERSATION CONTEXT</span><span class="context-icon">◈</span></div><div class="context-section"><h3>Agent activity</h3><p class="muted small-text">See which specialist handled your request.</p><div id="trace" class="trace"><div class="empty-state compact">Your agent activity will appear here.</div></div></div><div class="context-section"><div class="section-row"><h3>Source evidence</h3><span id="source-count" class="count">0</span></div><div id="sources"><div class="empty-state compact">Verified source passages will appear with your answer.</div></div></div><div class="context-section"><h3>Designed for a safe handoff</h3><p class="muted small-text">When evidence is missing or an action needs approval, a support ticket keeps the conversation moving.</p><button id="handoff" class="secondary full">Request human support</button></div><div id="run-meta" class="run-meta"></div></aside></section>
+    <section id="orders-view" class="view content-view" hidden><div class="page-heading"><div><p class="eyebrow">STRUCTURED BUSINESS DATA</p><h1>Your orders</h1><p class="muted">Order records available to your account.</p></div><button id="refresh-orders" class="secondary">Refresh</button></div><div id="orders-list"></div></section>
+    <section id="knowledge-view" class="view content-view" hidden><div class="page-heading"><div><p class="eyebrow">ANSWERS WITH EVIDENCE</p><h1>Business knowledge</h1><p class="muted">The source material behind your specialists' answers.</p></div><button id="add-source" class="primary admin-only">Add source</button></div><div id="knowledge-list" class="knowledge-grid"></div></section>
+    <section id="tickets-view" class="view content-view" hidden><div class="page-heading"><div><p class="eyebrow">HUMANS IN THE LOOP</p><h1>Support queue</h1><p class="muted">Review the conversation and resolve requests that need your judgment.</p></div><button id="refresh-tickets" class="secondary">Refresh</button></div><div id="ticket-list"></div></section>
+    <section id="insights-view" class="view content-view" hidden><div class="page-heading"><div><p class="eyebrow">OBSERVE YOUR WORKSPACE</p><h1>Operational insights</h1><p class="muted">Measured activity from this business. No estimated success scores.</p></div><button id="refresh-insights" class="secondary">Refresh</button></div><div id="metrics" class="metrics-grid"></div><div class="insight-detail"><h3>Language coverage</h3><div id="language-metrics"></div><p id="metric-scope" class="fine"></p></div><div class="info-box"><strong>Task accuracy needs an evaluation run.</strong><p>Operational activity is not proof of answer quality. Use the included evaluation suite to measure expected outcomes, relevant sources, citation correctness, and latency.</p></div></section>
+    <p id="global-error" class="toast" role="alert" hidden></p>
+  </main>
+</div>
+<dialog id="detail-dialog"><div class="dialog-heading"><h2 id="detail-title"></h2><button id="close-detail" class="icon-button" aria-label="Close">×</button></div><div id="detail-body"></div></dialog>
+<dialog id="review-dialog" aria-labelledby="review-title">
+  <div class="dialog-heading"><h2 id="review-title"></h2><button id="close-review" class="icon-button" aria-label="Close order review">×</button></div>
+  <strong id="review-order"></strong>
+  <blockquote id="review-reason" hidden></blockquote>
+  <p id="review-policy"></p>
+  <p class="review-simulation">Synthetic demo · Only the sample order changes. No money moves.</p>
+  <form id="review-form">
+    <label id="decision-field">Decision
+      <select id="review-decision" required>
+        <option value="">Choose a decision</option>
+        <option value="approved">Approve</option>
+        <option value="declined">Decline</option>
+      </select>
+    </label>
+    <label class="checkbox" id="inspection-field"><input type="checkbox" id="inspection">I verified the sample return inspection and eligibility.</label>
+    <label for="review-note" id="review-label"></label>
+    <textarea id="review-note" rows="3" maxlength="1000" required></textarea>
+    <p class="error" id="review-error" role="alert"></p>
+    <button class="primary" id="submit-review">Submit request</button>
+  </form>
+</dialog>
+<dialog id="support-dialog" aria-labelledby="support-title">
+  <div class="dialog-heading"><h2 id="support-title">Support conversation</h2><button id="close-support" class="icon-button" aria-label="Close support conversation">×</button></div>
+  <p id="support-status" class="fine"></p>
+  <section id="order-review" hidden></section>
+  <div id="support-priority" hidden>
+    <label>Priority
+      <select id="priority-level">
+        <option value="standard">Standard</option>
+        <option value="high">High</option>
+        <option value="urgent">Urgent</option>
+      </select>
+    </label>
+    <span id="priority-reason"></span>
+    <button type="button" id="priority-jump" class="brief-jump" hidden>View message</button>
+    <span id="priority-feedback" role="status"></span>
+  </div>
+  <div class="support-layout">
+  <details id="handoff-brief" hidden></details>
+  <div class="support-chat">
+  <div id="support-transcript" aria-label="Support transcript"></div>
+  <section id="draft-tools" hidden aria-label="Reply suggestions">
+    <div class="draft-toolbar">
+      <button type="button" id="draft-reply">Draft reply</button>
+      <select id="draft-language" aria-label="Suggested reply language"></select>
+    </div>
+    <p id="draft-status" role="status"></p>
+    <div id="draft-preview" hidden>
+      <p id="draft-copy"></p>
+      <div id="draft-evidence"></div>
+      <div class="draft-toolbar">
+        <button type="button" id="use-draft">Insert draft</button>
+        <button type="button" id="dismiss-draft">Dismiss</button>
+      </div>
+    </div>
+  </section>
+  <form id="support-form">
+    <label for="support-text" id="support-label">Reply</label>
+    <textarea id="support-text" rows="3" maxlength="4000" required></textarea>
+    <div class="reply-actions">
+      <button id="support-send" class="primary">Send reply</button>
+      <button id="translate-reply" type="button" class="secondary" hidden>Translate my reply</button>
+      <button id="restore-reply" type="button" class="brief-jump" hidden>Restore original</button>
+    </div>
+  </form>
+  <p id="support-feedback" role="status" aria-live="polite"></p><button id="support-refresh" class="secondary">Refresh conversation</button>
+  </div>
+  </div>
+</dialog>
+<dialog id="source-dialog"><div class="dialog-heading"><h2>Add business knowledge</h2><button id="close-source" class="icon-button" aria-label="Close">×</button></div><p class="muted">Paste a text or Markdown document. Reusing a source ID replaces its previous version.</p><form id="source-form"><label>Source ID<input name="source_id" placeholder="store-policy" pattern="[a-zA-Z0-9_-]+" required maxlength="100"></label><label>Document title<input name="title" required maxlength="200"></label><label>Document language<select name="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="hi-en">Hinglish</option><option value="ta-en">Tanglish</option><option value="te-en">Tenglish</option></select></label><label>Source text<textarea name="text" rows="9" minlength="20" maxlength="30000" required></textarea></label><label class="checkbox"><input type="checkbox" name="synthetic"> This is synthetic sample data</label><button class="primary" id="save-source">Save and index source</button><p id="source-error" class="error" role="alert"></p></form></dialog>
+</body></html>

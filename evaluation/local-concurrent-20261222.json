@@ -1,0 +1,160 @@
+{
+  "timestamp_utc": "2026-12-22T09:23:48.876914+00:00",
+  "engine": "demo",
+  "database": "temporary SQLite",
+  "transport": "in-process TestClient",
+  "requests": 24,
+  "concurrency": 3,
+  "elapsed_seconds": 0.639,
+  "http_successes": 24,
+  "answered": 24,
+  "p50_success_ms": 55.4,
+  "p95_success_ms": 237.62,
+  "results": [
+    {
+      "request": 1,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 126.61
+    },
+    {
+      "request": 2,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 57.87
+    },
+    {
+      "request": 3,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 83.3
+    },
+    {
+      "request": 4,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 237.62
+    },
+    {
+      "request": 5,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 65.28
+    },
+    {
+      "request": 6,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 43.44
+    },
+    {
+      "request": 7,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 67.6
+    },
+    {
+      "request": 8,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 25.95
+    },
+    {
+      "request": 9,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 150.1
+    },
+    {
+      "request": 10,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 55.4
+    },
+    {
+      "request": 11,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 48.98
+    },
+    {
+      "request": 12,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 89.1
+    },
+    {
+      "request": 13,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 37.84
+    },
+    {
+      "request": 14,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 106.01
+    },
+    {
+      "request": 15,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 42.89
+    },
+    {
+      "request": 16,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 250.25
+    },
+    {
+      "request": 17,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 24.34
+    },
+    {
+      "request": 18,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 71.83
+    },
+    {
+      "request": 19,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 24.96
+    },
+    {
+      "request": 20,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 72.69
+    },
+    {
+      "request": 21,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 23.97
+    },
+    {
+      "request": 22,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 50.77
+    },
+    {
+      "request": 23,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 47.54
+    },
+    {
+      "request": 24,
+      "status": 200,
+      "outcome": "answered",
+      "latency_ms": 48.01
+    }
+  ],
+  "limitations": "Synthetic repeated FAQ, no network or live model. SQLite and in-process timing do not predict Cloud Run performance."
+}
