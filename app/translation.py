@@ -59,10 +59,12 @@ PHRASES = [
 ORDER_ID = re.compile(r"\bORD-\d+\b", re.I)
 
 
+# Make sample phrases easier to match despite punctuation and spacing.
 def normalize(text):
     return " ".join(text.casefold().split()).rstrip(" .!?।")
 
 
+# Translate known demo phrases while keeping the order number.
 def offline_translation(text, target):
     order_ids = ORDER_ID.findall(text)
     query = normalize(ORDER_ID.sub("", text))
@@ -82,6 +84,7 @@ def offline_translation(text, target):
     return None
 
 
+# Ask Gemini to translate the message into the selected language.
 def gemini_translation(settings, text, target):
     from google import genai
     from google.genai import types
@@ -100,12 +103,14 @@ def gemini_translation(settings, text, target):
     return (response.text or "").strip()
 
 
+# Choose the translation method and check that numbers are preserved.
 def translate(settings, text, target):
     if settings.engine_mode == "demo":
         return offline_translation(text, target)
     result = gemini_translation(settings, text, target)
     if not result or len(result) > 4000:
         return None
+    # Reject a translation if it changes order IDs or numbers.
     for pattern in (ORDER_ID, re.compile(r"\d+(?:[.,]\d+)*")):
         if sorted(pattern.findall(text)) != sorted(pattern.findall(result)):
             return None

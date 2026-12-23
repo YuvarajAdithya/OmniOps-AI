@@ -31,6 +31,7 @@ VERIFY_ORDER = {
 }
 
 
+# Draft a support reply from the latest question and available sources.
 def draft_reply(db, settings, embedder, owner, ticket, rows, language):
     questions = [row for row in rows if row.role == "user"]
     if language == "auto":
@@ -44,6 +45,7 @@ def draft_reply(db, settings, embedder, owner, ticket, rows, language):
     if not questions:
         return draft
 
+    # Use the latest customer question as the draft request.
     question = questions.pop()
     history = [{"role": "user", "body": row.body} for row in questions[-8:]]
     ctx = Context(db, owner, embedder, language, drafting=True)

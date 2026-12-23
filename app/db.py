@@ -5,10 +5,12 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from pgvector.sqlalchemy import Vector
 
 
+# Generate a unique ID for a new record.
 def uid():
     return str(uuid4())
 
 
+# Return the current time for record timestamps.
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -27,6 +29,7 @@ class User(Base):
     name: Mapped[str] = mapped_column(String(100))
 
 
+# Store the order details used in tracking and reviews.
 class Order(Base):
     __tablename__ = "orders"
     __table_args__ = (UniqueConstraint("tenant_id", "order_number"),)
@@ -40,6 +43,7 @@ class Order(Base):
     synthetic: Mapped[bool] = mapped_column(default=True)
 
 
+# Store a searchable passage and its vector and source details.
 class Chunk(Base):
     __tablename__ = "chunks"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -53,6 +57,7 @@ class Chunk(Base):
     embedding: Mapped[list] = mapped_column(JSON().with_variant(Vector(768), "postgresql"))
 
 
+# Group messages into one customer conversation.
 class Conversation(Base):
     __tablename__ = "conversations"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -62,6 +67,7 @@ class Conversation(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=now)
 
 
+# Store a chat message and its response details.
 class Message(Base):
     __tablename__ = "messages"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -78,6 +84,7 @@ class SupportRead(Base):
     message_id: Mapped[str] = mapped_column(ForeignKey("messages.id"), primary_key=True)
 
 
+# Track a request that has moved to human support.
 class Ticket(Base):
     __tablename__ = "tickets"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -90,6 +97,7 @@ class Ticket(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=now)
 
 
+# Track a sample order action and its review decision.
 class OrderReview(Base):
     __tablename__ = "order_reviews"
     ticket_id: Mapped[str] = mapped_column(ForeignKey("tickets.id"), primary_key=True)
@@ -104,6 +112,7 @@ class OrderReview(Base):
     decided_at: Mapped[str | None] = mapped_column(String(40))
 
 
+# Store the current support priority and its reason.
 class TicketPriority(Base):
     __tablename__ = "ticket_priorities"
     ticket_id: Mapped[str] = mapped_column(ForeignKey("tickets.id"), primary_key=True)
@@ -112,6 +121,7 @@ class TicketPriority(Base):
     message_id: Mapped[str | None] = mapped_column(ForeignKey("messages.id"))
 
 
+# Record the language, route, outcome and elapsed time for a chat.
 class Run(Base):
     __tablename__ = "runs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -125,12 +135,14 @@ class Run(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=now)
 
 
+# Create the database connection used by the application.
 def database(url):
     args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine = create_engine(url, connect_args=args, pool_pre_ping=True)
     return engine, sessionmaker(engine, expire_on_commit=False)
 
 
+# Create the application tables when the database starts.
 def initialize(engine):
     if engine.dialect.name == "postgresql":
         with engine.begin() as conn:

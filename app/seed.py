@@ -11,6 +11,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 DEMO_PASSWORD = "OmniOps-Demo-2026!"
 
 
+# Identify the bundled sample passages for the seed process.
 def sample_body_hashes(chunks):
     """Recognize the prior overlapping sample chunk format."""
     if len(chunks) == 1:
@@ -24,6 +25,7 @@ def sample_body_hashes(chunks):
     return set()
 
 
+# Populate the demo with clearly labeled sample business data.
 def seed(db, embedder):
     people = [("admin", "Admin", "admin"), ("agent", "Support agent", "agent"),
               ("customer", "Aarav · Sample customer", "customer"), ("other", "Other sample customer", "customer")]

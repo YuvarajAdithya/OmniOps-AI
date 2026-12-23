@@ -28,6 +28,7 @@ function logout() {
 }
 function detail(title, text) { $('#detail-title').textContent = title; $('#detail-body').replaceChildren(el('div','dialog-copy',text)); $('#detail-dialog').showModal(); }
 function sourceDetail(source) { detail(source.title, `${source.synthetic ? 'SYNTHETIC SAMPLE DATA\n\n' : ''}${source.excerpt}\n\nSource: ${source.source_id}`); }
+// Switch the visible application screen.
 function showView(name) {
   const panel = name === 'requests' ? 'tickets' : name;
   $$('.view').forEach(node => node.hidden = node.id !== `${panel}-view`);
@@ -52,6 +53,7 @@ async function enter() {
   }
   resetChat(); window.scrollTo(0,0); await loadHistory(); pollSupport();
 }
+// Load saved conversations for the sidebar.
 async function loadHistory() {
   const rows = await api('/conversations'); $('#history').replaceChildren();
   rows.forEach(row => $('#history').append(button(row.title, 'history-item', () => {
@@ -60,6 +62,7 @@ async function loadHistory() {
   })));
   if (!rows.length) $('#history').append(el('p','fine','Your conversations will appear here.'));
 }
+// Clear the current chat view for a new conversation.
 function resetChat() {
   if (state.busy) return;
   state.replyLanguage = 'en';
@@ -68,12 +71,14 @@ function resetChat() {
   $('#sources').replaceChildren(el('div','empty-state compact','Verified source passages will appear with your answer.'));
   $('#source-count').textContent = '0'; $('#run-meta').textContent = ''; showView('assistant'); $('#message').value = '';
 }
+// Open a saved conversation in the chat screen.
 async function loadConversation(id) {
   if (state.busy) return;
   const rows = await api(`/conversations/${id}`); state.conversation = id; $('#messages').replaceChildren();
   rows.forEach(row => { addMessage(row.role, row.body, row.details); if(row.role === 'assistant') renderContext(row.details); });
   showView('assistant'); scrollMessages();
 }
+// Draw a chat message and its supporting details.
 function addMessage(role, text, data) {
   $('#welcome')?.remove();
   const wrap = el('article', `message ${role}`);
@@ -93,6 +98,7 @@ function addMessage(role, text, data) {
   }
   wrap.append(body); $('#messages').append(wrap); return wrap;
 }
+// Show the sources and routing details for a reply.
 function renderContext(data) {
   if(!data) return;
   state.replyLanguage = data.language;
@@ -104,6 +110,7 @@ function renderContext(data) {
   $('#run-meta').textContent = `${data.language} · ${data.route} · ${data.outcome}\n${data.latency_ms?.toFixed(0) || 0} ms application processing`;
 }
 function scrollMessages() { $('#messages').scrollTop = $('#messages').scrollHeight; }
+// Send the customer message and display the returned reply.
 async function send(text) {
   if (state.busy || !text.trim()) return;
   state.busy = true; $('#send').disabled = true; $('#message').disabled = true; $('#message').value = ''; showView('assistant');
@@ -121,6 +128,7 @@ function table(headers, rows) {
   rows.forEach(cells => { const row = el('tr'); cells.forEach(cell => { const td = el('td'); td.append(typeof cell === 'string' ? document.createTextNode(cell) : cell); row.append(td); }); body.append(row); });
   node.append(head,body); wrap.append(node); return wrap;
 }
+// Load and display the order list.
 async function loadOrders() {
   const token = state.token;
   const rows = await api('/orders');
@@ -145,6 +153,7 @@ async function loadOrders() {
   })));
 }
 let reviewForm = null;
+// Open the sample order review form.
 function openReview(order, thread = null) {
   const action = order.available_action || order.action;
   reviewForm = {thread, order, action, id:crypto.randomUUID()};
@@ -219,6 +228,7 @@ function showReview(thread, review) {
     section.append(el('small', '', 'Decided ' + new Date(review.decided_at).toLocaleString()));
   }
 }
+// Display the available business knowledge sources.
 async function loadKnowledge() {
   const rows = await api('/knowledge'); $('#knowledge-list').replaceChildren();
   rows.forEach(row=>{ const card = el('article','knowledge-card'); card.append(el('div','document-icon','▥'),el('h3','',row.title),el('p','',row.text));
@@ -241,6 +251,7 @@ function paintUnread() {
   for (const badge of $$('#ticket-list [data-ticket]')) showUnread(badge, counts[badge.dataset.ticket]);
 }
 let unreadVersion = 0;
+// Refresh unread counts for support conversations.
 async function syncUnread() {
   const version = ++unreadVersion;
   const token = state.token;
@@ -253,6 +264,7 @@ async function syncUnread() {
   paintUnread();
   if (!$('#tickets-view').hidden && (missing || !personalQueue)) await loadTickets(personalQueue, true);
 }
+// Load the support queue or the customer request list.
 async function loadTickets(personal=false, background=false) {
   personalQueue = personal;
   const generation = ++queueGeneration;
@@ -291,6 +303,7 @@ async function loadTickets(personal=false, background=false) {
   if(!rows.length) $('#ticket-list').append(el('div','empty-state','All clear. Requests for human assistance will appear here.'));
 }
 let activeSupport = null;
+// Display the priority and reason on a ticket.
 function showPriority(thread, data) {
   if (thread.personal || thread.savingPriority) return;
   $('#support-priority').hidden = false;
@@ -345,6 +358,7 @@ function briefExcerpt(source) {
   }
   return el('p', 'brief-excerpt', source.excerpt);
 }
+// Show the handoff summary and cited evidence.
 function renderBrief(thread, brief) {
   if (!brief || thread.briefId === brief.id) return;
   thread.briefId = brief.id;
@@ -379,6 +393,7 @@ function renderBrief(thread, brief) {
   pane.scrollTop = 0;
   $('#support-dialog').classList.add('with-brief');
 }
+// Open a support conversation and its reply controls.
 async function openSupport(id, personal) {
   const path = (personal ? '/my-tickets/' : '/tickets/') + id;
   const thread = {path, personal, pending:null, count:null, reading:new Set(), seen:new Set(), generation:0, sending:false};
@@ -406,6 +421,7 @@ async function openSupport(id, personal) {
   $('#support-dialog').showModal();
   await refreshSupport(thread);
 }
+// Refresh the messages and details in the open ticket.
 async function refreshSupport(thread) {
   if (!thread || activeSupport !== thread || thread.sending) return;
   const version = ++thread.generation;
@@ -458,6 +474,7 @@ async function refreshSupport(thread) {
     if (activeSupport === thread && version === thread.generation) $('#support-refresh').disabled = false;
   }
 }
+// Draw the support conversation in message order.
 function renderTranscript(thread, messages) {
     const transcript = $('#support-transcript');
     const atEnd = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight < 30;
@@ -483,6 +500,7 @@ function renderTranscript(thread, messages) {
     }
     transcript.scrollTop = atEnd ? transcript.scrollHeight : position;
 }
+// Show an English translation of a support message.
 async function readEnglish(thread, id, read) {
   read.disabled = true;
   read.textContent = 'Translating…';
@@ -506,6 +524,7 @@ async function readEnglish(thread, id, read) {
   }
 }
 let polling = false;
+// Check for new support messages while the screen is open.
 async function pollSupport() {
   if (!state.user || document.hidden || polling) return;
   polling = true;
@@ -535,6 +554,7 @@ function clearDraft(thread, status = '') {
   $('#draft-evidence').replaceChildren();
   $('#draft-status').textContent = status;
 }
+// Show the suggested reply for editing.
 function displayDraft(thread, draft) {
   if (draft.last_message_id !== thread.lastId) {
     clearDraft(thread, 'The conversation changed. Refresh and draft a new reply.');
@@ -555,6 +575,7 @@ function displayDraft(thread, draft) {
   $('#draft-preview').hidden = false;
   $('#draft-preview').scrollIntoView({block:'nearest'});
 }
+// Request a draft or translation preview from the server.
 async function requestPreview(translate) {
   const thread = activeSupport;
   if (!thread || thread.personal || thread.sending) return;
@@ -656,6 +677,7 @@ $('#support-form').addEventListener('submit', async event => {
     }
   }
 });
+// Load the recorded run metrics for the insights screen.
 async function loadInsights() {
   const data=await api('/metrics'); $('#metrics').replaceChildren();
   const metrics=[['Requests handled',String(data.requests),'Measured requests'],['Human escalations',String(data.escalations),data.requests?`${(data.escalations/data.requests*100).toFixed(1)}% of requests`:'No requests yet'],['p95 response time',data.p95_ms === null?'—':`${data.p95_ms.toFixed(0)} ms`,'Application processing'],['Gemini requests',String(data.engines.gemini),`${data.engines.demo} offline demo requests`]];

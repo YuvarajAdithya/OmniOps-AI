@@ -2,6 +2,7 @@
 from .languages import NAMES
 
 
+# Summarize the request, recent checks and cited sources for a support agent.
 def handoff_brief(ticket, rows):
     request = None
     previous_question = None
@@ -14,6 +15,7 @@ def handoff_brief(ticket, rows):
         if row.role != "assistant":
             continue
         details = row.details
+        # Build the brief at the point where the chat requested a handoff.
         if details.get("ticket_id") == ticket.id:
             language = details.get("language", ticket.language)
             brief = {

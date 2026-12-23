@@ -83,11 +83,13 @@ EXCLUSION = re.compile(
 )
 
 
+# Match incident phrases to a support priority.
 def classify(text):
     text = unicodedata.normalize("NFC", text).casefold().replace("’", "'")
     text = re.sub(r"\bord-\d+\b", " ", text)
     text = re.sub(r"[-,\s]+", " ", text)
     clauses = re.split(r"[.!?;।]|\b(?:but i was|however|instead)\b", text)
+    # Check higher-priority patterns first across the message clauses.
     for priority, pattern in PATTERNS:
         for clause in clauses:
             if pattern.search(clause) and not EXCLUSION.search(clause):
@@ -95,6 +97,7 @@ def classify(text):
     return None
 
 
+# Save the priority and promote it when a new message needs faster attention.
 def record_priority(db, ticket_id, priority, message_id=None):
     """Customer follow-ups can promote a ticket. Only staff can lower its rank."""
     insert = pg_insert if db.get_bind().dialect.name == "postgresql" else sqlite_insert
@@ -106,12 +109,14 @@ def record_priority(db, ticket_id, priority, message_id=None):
     ))
 
 
+# Prepare priority details for the support screen.
 def priority_fields(row):
     return {"priority": LEVELS[row.rank] if row else "standard",
             "priority_reason": row.reason if row else None,
             "priority_message_id": row.message_id if row else None}
 
 
+# Fill in priorities for older open requests that have none.
 def initialize_priorities(db):
     """Classify open requests from older versions once, preserving staff decisions."""
     missing = (select(Ticket.id, Message.id, Message.body)

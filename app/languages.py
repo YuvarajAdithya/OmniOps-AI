@@ -39,10 +39,13 @@ MIXED_WORDS = {
 }
 
 
+# Detect native scripts and mixed-language words, keeping the previous language for short replies.
 def detect_language(text, previous="en"):
+    # Check native scripts before looking for mixed-language words.
     for language, pattern in SCRIPTS.items():
         if re.search(pattern, text):
             return language
+    # Look for common words used in mixed-language messages.
     words = set(re.findall(r"[a-z]+", text.casefold()))
     for language, markers in MIXED_WORDS.items():
         if words & markers:
@@ -56,6 +59,7 @@ def detect_language(text, previous="en"):
     return "en"
 
 
+# Track the latest customer language across the conversation.
 def customer_language(ticket, rows):
     language = ticket.language
     for row in rows:

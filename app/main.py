@@ -82,6 +82,7 @@ class ReadMessages(BaseModel):
     message_ids: list[UUID] = Field(min_length=1, max_length=200)
 
 
+# Build the FastAPI application and register its routes.
 def create_app(settings=None):
     settings = settings or Settings()
     engine, sessions = database(settings.database_url)
@@ -199,6 +200,7 @@ def create_app(settings=None):
         return {"name": user.name, "email": user.email, "role": user.role, "tenant_id": user.tenant_id}
 
     @app.get("/api/conversations")
+    # List saved conversations for the chat history.
     def conversations(user=Depends(current_user), db=Depends(db_session)):
         rows = db.execute(select(Conversation, OrderReview.ticket_id)
                           .outerjoin(Ticket, Ticket.conversation_id == Conversation.id)
@@ -215,12 +217,14 @@ def create_app(settings=None):
         return row
 
     @app.get("/api/conversations/{cid}")
+    # Load the messages for a saved conversation.
     def conversation(cid: str, user=Depends(current_user), db=Depends(db_session)):
         own_conversation(db, user, cid)
         rows = db.scalars(select(Message).where(Message.conversation_id == cid).order_by(Message.created_at)).all()
         return [{"role": r.role, "body": r.body, "details": r.details} for r in rows]
 
     @app.post("/api/chat")
+    # Process a customer message and save the reply and run details.
     def chat(body: Chat, user=Depends(current_user), db=Depends(db_session)):
         throttle("chat:" + user.id, settings.max_requests_per_minute)
         if not body.message.strip():
@@ -237,12 +241,15 @@ def create_app(settings=None):
         # Per-conversation advisory lock serializes PostgreSQL requests without holding a row write lock during model calls.
         if engine.dialect.name == "postgresql":
             db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:cid, 0))"), {"cid": conv.id})
+        # Read recent messages in chat order for follow-up questions.
         prior = list(reversed(db.scalars(select(Message).where(Message.conversation_id == conv.id)
                                         .order_by(Message.created_at.desc()).limit(8)).all()))
         history = [{"role": row.role, "body": row.body} for row in prior]
         previous = next((r.details.get("language", "en") for r in reversed(prior) if r.role == "assistant"), "en")
+        # Use the selected language or detect it from the message.
         language = detect_language(body.message, previous) if body.language == "auto" else body.language
         ctx = Context(db, user, embedder, language)
+        # Run the business workflow before saving the exchange.
         result = respond(ctx, settings, body.message, history)
         ticket = db.scalar(select(Ticket).where(Ticket.conversation_id == conv.id))
         fresh_request = not ticket or ticket.status == "resolved"
@@ -256,8 +263,10 @@ def create_app(settings=None):
             db.flush()
             if fresh_request:
                 record_priority(db, ticket.id, Priority(0, "Routine support request"))
+        # Measure the request time for the insights screen.
         latency = round((time.perf_counter()-start)*1000, 2)
         result.update(conversation_id=conv.id, ticket_id=ticket.id if ticket and ctx.escalation else None, latency_ms=latency)
+        # Save both sides of the conversation and the run summary.
         customer_message = Message(conversation_id=conv.id, role="user", body=body.message)
         db.add_all([customer_message,
                     Message(conversation_id=conv.id, role="assistant", body=result["answer"], details=result),
@@ -270,6 +279,7 @@ def create_app(settings=None):
         return result
 
     @app.get("/api/orders")
+    # Return order records for the orders screen.
     def orders(user=Depends(current_user), db=Depends(db_session)):
         query = select(Order).where(Order.tenant_id == user.tenant_id)
         if user.role == "customer":
@@ -289,6 +299,7 @@ def create_app(settings=None):
         return result
 
     @app.post("/api/orders/{number}/reviews")
+    # Submit a sample order action for staff review.
     def submit_review(number: str, body: ReviewRequest, user=Depends(current_user), db=Depends(db_session)):
         if settings.app_env != "development" or user.role != "customer":
             raise HTTPException(403, "Only demo customers can submit an order review.")
@@ -296,12 +307,14 @@ def create_app(settings=None):
         return request_review(db, user, number, body)
 
     @app.post("/api/tickets/{tid}/decision")
+    # Save a staff decision on an order request.
     def review_decision(tid: str, body: Decision, user=Depends(staff), db=Depends(db_session)):
         if settings.app_env != "development":
             raise HTTPException(403, "Order decisions are available in the development demo.")
         return decide_review(db, user, tid, body)
 
     @app.post("/api/orders", status_code=201)
+    # Add an order record to the business data.
     def import_order(body: OrderInput, user=Depends(admin), db=Depends(db_session)):
         owner = db.scalar(select(User).where(User.tenant_id == user.tenant_id, User.email == body.customer_email, User.role == "customer"))
         if not owner:
@@ -322,6 +335,7 @@ def create_app(settings=None):
         return {"number": row.order_number, "status": "saved"}
 
     @app.get("/api/knowledge")
+    # List the available knowledge sources.
     def knowledge(user=Depends(current_user), db=Depends(db_session)):
         rows = db.scalars(select(Chunk).where(Chunk.tenant_id == user.tenant_id).order_by(Chunk.title).limit(500))
         groups = {}
@@ -333,6 +347,7 @@ def create_app(settings=None):
         return list(groups.values())
 
     @app.post("/api/knowledge", status_code=201)
+    # Index a new business document for later questions.
     def add_knowledge(body: DocumentInput, user=Depends(admin), db=Depends(db_session)):
         throttle("ingest:" + user.id, 10)
         try:
@@ -376,6 +391,7 @@ def create_app(settings=None):
     def my_tickets(user=Depends(current_user), db=Depends(db_session)):
         return list_tickets(db, user, personal=True)
 
+    # Build the support queue with its current ticket details.
     def list_tickets(db, user, personal):
         counts = unread_counts(user, personal).subquery()
         query = select(Ticket).outerjoin(counts, counts.c.ticket_id == Ticket.id).where(Ticket.tenant_id == user.tenant_id)
@@ -407,14 +423,17 @@ def create_app(settings=None):
             raise HTTPException(404, "Ticket not found")
         return ticket
 
+    # Load the messages belonging to a support ticket.
     def ticket_rows(db, ticket):
         return db.scalars(select(Message).where(Message.conversation_id == ticket.conversation_id)
                           .order_by(Message.created_at, Message.id)).all()
 
+    # Turn stored messages into a conversation transcript.
     def transcript(rows):
         return [{"id": row.id, "channel": row.details.get("channel"), "role": row.role, "body": row.body, "created_at": row.created_at,
                  "author": row.details.get("author")} for row in rows]
 
+    # Gather the ticket, messages and optional handoff brief.
     def ticket_detail(db, ticket, known_count, include_brief=False):
         result = {"status": ticket.status, "language": ticket.language, "messages": None}
         review = db.get(OrderReview, ticket.id)
@@ -456,6 +475,7 @@ def create_app(settings=None):
         return ticket_detail(db, find_ticket(db, tid, user, personal=False), known_count, include_brief)
 
     @app.post("/api/tickets/{tid}/draft")
+    # Prepare a source-backed reply for a staff member to edit.
     def suggest_reply(tid: str, body: DraftRequest, user=Depends(staff), db=Depends(db_session)):
         ticket = find_ticket(db, tid, user, personal=False)
         if ticket.status != "open":
@@ -466,6 +486,7 @@ def create_app(settings=None):
         throttle("draft:" + user.id, settings.max_requests_per_minute)
         return draft_reply(db, settings, embedder, owner, ticket, ticket_rows(db, ticket), body.language)
 
+    # Translate text for a preview before it is sent.
     def translation_preview(user, text, language):
         throttle("translation:" + user.id, settings.max_requests_per_minute)
         try:
@@ -488,6 +509,7 @@ def create_app(settings=None):
         return translation_preview(user, message.body, "en")
 
     @app.post("/api/tickets/{tid}/translate")
+    # Prepare a translated version of a support reply.
     def translate_reply(tid: str, body: TranslateReply, user=Depends(staff), db=Depends(db_session)):
         ticket = find_ticket(db, tid, user, personal=False)
         if ticket.status != "open":
@@ -511,6 +533,7 @@ def create_app(settings=None):
     def my_ticket_messages(tid: str, user=Depends(current_user), db=Depends(db_session)):
         return transcript(ticket_rows(db, find_ticket(db, tid, user, personal=True)))
 
+    # Save a human support message to the ticket conversation.
     def save_reply(db, ticket, user, payload, role):
         body = payload.message.strip()
         if not body:
@@ -546,6 +569,7 @@ def create_app(settings=None):
         return save_reply(db, find_ticket(db, tid, user, personal=True), user, body, "user")
 
     @app.put("/api/tickets/{tid}/priority")
+    # Update the support priority chosen by staff.
     def change_priority(tid: str, body: PriorityUpdate, user=Depends(staff), db=Depends(db_session)):
         ticket = find_ticket(db, tid, user, personal=False)
         opened = db.execute(update(Ticket).where(Ticket.id == ticket.id, Ticket.status == "open")
@@ -557,6 +581,7 @@ def create_app(settings=None):
         return {"id": tid, "priority": body.priority}
 
     @app.patch("/api/tickets/{tid}")
+    # Save a change to the ticket status.
     def update_ticket(tid: str, body: TicketUpdate, user=Depends(staff), db=Depends(db_session)):
         row = db.scalar(select(Ticket).where(Ticket.id == tid, Ticket.tenant_id == user.tenant_id))
         if not row:
@@ -568,6 +593,7 @@ def create_app(settings=None):
         return {"id": row.id, "status": row.status}
 
     @app.get("/api/metrics")
+    # Summarize recorded runs for the insights screen.
     def metrics(user=Depends(staff), db=Depends(db_session)):
         rows = db.scalars(select(Run).where(Run.tenant_id == user.tenant_id).order_by(Run.created_at.desc()).limit(1000)).all()
         times = sorted(row.latency_ms for row in rows)
@@ -582,6 +608,7 @@ def create_app(settings=None):
     app.mount("/static", StaticFiles(directory=static), name="static")
 
     @app.get("/", include_in_schema=False)
+    # Serve the main application page.
     def index():
         return FileResponse(static / "index.html")
 

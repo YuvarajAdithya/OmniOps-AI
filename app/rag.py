@@ -14,6 +14,7 @@ ALIASES = {
 }
 
 
+# Split text into words and add matching policy terms for demo search.
 def tokens(text):
     lower = text.lower()
     words = re.findall(r"[\w\u0b80-\u0bff]+", lower)
@@ -28,6 +29,7 @@ class Embedder:
         self.settings = settings
         self.model = settings.embedding_model if settings.engine_mode == "gemini" else "demo-lexical-v1"
 
+    # Turn text into a vector for comparing passages with questions.
     def embed(self, text, query=False):
         if self.settings.engine_mode == "gemini":
             from google import genai
@@ -40,6 +42,7 @@ class Embedder:
             if not values or len(values) != 768 or not all(map(math.isfinite, values)) or not any(values):
                 raise ValueError("Gemini returned an invalid retrieval vector")
         else:
+            # The local demo hashes words into a repeatable vector.
             values = [0.0] * 768
             for token in tokens(text):
                 slot = int.from_bytes(hashlib.sha256(token.encode()).digest()[:4], "big") % 768
@@ -48,11 +51,13 @@ class Embedder:
         return [x/norm for x in values]
 
 
+# Split a document into passages and store their vectors and source details.
 def ingest(db, embedder, tenant_id, source_id, title, text, language="en", synthetic=False):
     # Compute all embeddings before replacing a source; a provider failure preserves the old version.
     # Keep short sample policies together so language passages retain their conditions.
     pieces = ([text] if synthetic and len(text) <= 1200 else
               [text[i:i+1000] for i in range(0, max(1, len(text)-150), 850)])
+    # Prepare vectors before replacing the old document passages.
     vectors = [embedder.embed(piece) for piece in pieces]
     old = db.scalars(select(Chunk).where(Chunk.tenant_id == tenant_id, Chunk.source_id == source_id)).all()
     for row in old:
@@ -64,6 +69,7 @@ def ingest(db, embedder, tenant_id, source_id, title, text, language="en", synth
     return len(pieces)
 
 
+# Rank matching passages and return the strongest sources.
 def retrieve(db, embedder, tenant_id, query, limit=4):
     # Expand offline queries into the existing index vocabulary. Stored vectors
     # stay compatible, including business documents indexed before this release.
@@ -77,6 +83,7 @@ def retrieve(db, embedder, tenant_id, query, limit=4):
     filters = (Chunk.tenant_id == tenant_id, Chunk.embedding_model == embedder.model)
     candidate_limit = max(limit * 8, limit)
     if db.bind.dialect.name == "postgresql":
+        # PostgreSQL ranks passages by vector similarity.
         distance = cast(Chunk.embedding, Vector(768)).cosine_distance(vector)
         ranked_chunks = [(row, 1-float(dist)) for row, dist in db.execute(
             select(Chunk, distance).where(*filters).order_by(distance).limit(candidate_limit))]
@@ -87,6 +94,7 @@ def retrieve(db, embedder, tenant_id, query, limit=4):
     threshold = 0.10 if embedder.model == "demo-lexical-v1" else 0.35
     # Score chunks first, then surface one best passage per source. Multilingual
     # business documents often share vocabulary, so distant tail matches add noise.
+    # Keep the strongest passage from each source to reduce repeats.
     best_by_source = {}
     for row, score in ranked_chunks:
         previous = best_by_source.get(row.source_id)

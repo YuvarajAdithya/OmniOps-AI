@@ -37,12 +37,14 @@ class Decision(BaseModel):
     inspection_confirmed: bool = False
 
 
+# Shape the order review into the details shown in the UI.
 def review_data(review):
     return {"ticket_id": review.ticket_id, "number": review.number, "item": review.item,
             "action": review.action, "reason": review.reason, "status": review.status,
             "note": review.note, "decided_at": review.decided_at}
 
 
+# Create a review request for an eligible sample order.
 def request_review(db, user, number, body):
     reason = body.reason.strip()
     if not reason:
@@ -84,6 +86,7 @@ def request_review(db, user, number, body):
     return review_data(review)
 
 
+# Record the staff decision and update the sample order when approved.
 def decide_review(db, user, tid, body):
     note = body.note.strip()
     if not note:
