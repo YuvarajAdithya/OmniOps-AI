@@ -2,6 +2,37 @@
 
 A working MVP for multilingual business support: a responsive web workspace, FastAPI, scoped business-data retrieval, hierarchical Google ADK agents with Gemini, and a human review queue.
 
+## Screenshots and working cases
+
+These screenshots come from local demonstrations using synthetic business data. They show the offline demo mode. Some wording and layout may differ from the latest revision.
+
+### Multilingual policy answer
+
+The customer asks a return-policy question in Tamil. The workspace shows the knowledge specialist and the cited policy passage.
+
+![Desktop workspace showing a Tamil return-policy answer and source evidence](docs/screenshots/desktop-tamil-policy.jpg)
+
+### Tenglish with PostgreSQL
+
+The local PostgreSQL demo shows a Tenglish policy answer and its source evidence.
+
+![PostgreSQL workspace showing a Tenglish policy answer](docs/screenshots/postgres-tenglish-policy.png)
+
+### Human review of a refund
+
+The support agent reviews a synthetic refund request and records a decision. The demo changes the sample order only.
+
+![Refund review dialog with decision and inspection fields](docs/screenshots/refund-review.png)
+
+### Mobile workspace
+
+The mobile views show a Tamil policy conversation and sample order statuses after review.
+
+<p>
+  <img src="docs/screenshots/mobile-tamil-policy.jpg" alt="Mobile Tamil policy conversation" width="260" />
+  <img src="docs/screenshots/mobile-orders.png" alt="Mobile order list with sample statuses" width="260" />
+</p>
+
 **Start here** on Windows by double-clicking **Start PostgreSQL Demo.cmd** for the local vector database or **Start OmniOps.cmd** for the smaller SQLite demo. Both use deterministic replies by default. All bundled accounts, orders and policies are synthetic.
 
 ## Run locally
