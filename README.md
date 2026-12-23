@@ -1,5 +1,7 @@
 # OmniOps AI
 
+For a quick interview reference, open [PROJECT_FILE_GUIDE.txt](PROJECT_FILE_GUIDE.txt) to see what each project file does.
+
 For interview preparation, follow the [code walkthrough](docs/CODE_WALKTHROUGH.md) and the short comments beside the main business workflows.
 
 A working MVP for multilingual business support: a responsive web workspace, FastAPI, scoped business-data retrieval, hierarchical Google ADK agents with Gemini, and a human review queue.

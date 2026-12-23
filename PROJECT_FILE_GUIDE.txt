@@ -1,0 +1,157 @@
+OMNIOPS AI - PROJECT FILE GUIDE
+==============================
+
+Start here for an interview tour. Each entry gives the path from the project
+root and a short explanation. On GitHub, open the folders in the path and
+select the file. The code walkthrough in docs/CODE_WALKTHROUGH.md follows a
+customer request step by step.
+
+QUICK TOUR
+----------
+app/main.py          | FastAPI entry point and application routes.
+app/agents.py        | Supervisor, specialists and business reply routing.
+app/rag.py           | Document indexing, vector search and source selection.
+app/languages.py     | Language detection, including mixed-language messages.
+app/static/app.js    | Browser interactions and API calls.
+tests/test_agents.py | Tests for agent routing and reply behavior.
+
+ROOT AND PROJECT SETUP
+----------------------
+PROJECT_FILE_GUIDE.txt | This file and its project file descriptions.
+README.md              | Project overview, screenshots and local setup instructions.
+PORTFOLIO_GUIDE.md      | Guide to presenting and running the portfolio project.
+pyproject.toml         | Python project settings and tool configuration.
+requirements.lock      | Pinned Python dependency versions.
+.env.example           | Example application settings for local setup.
+.gitignore             | Lists files Git should leave out of version control.
+.dockerignore          | Lists files excluded from the container build context.
+Dockerfile             | Defines how to build the application container.
+compose.yaml           | Defines local services for Docker Compose.
+Start OmniOps.cmd      | Windows shortcut to start the local application.
+Start PostgreSQL Demo.cmd | Windows shortcut for the PostgreSQL demo.
+ARCHIVE-MANIFEST.json   | Records the contents of the portable project archive.
+.github/workflows/test.yml | Runs the project tests in GitHub Actions.
+
+APPLICATION CODE
+----------------
+app/__init__.py         | Marks the application folder as a Python package.
+app/main.py             | Connects the web API to chat, orders and support workflows.
+app/agents.py           | Routes requests to specialists and assembles replies.
+app/rag.py              | Stores document passages and retrieves relevant sources.
+app/languages.py        | Detects English, Hindi, Tamil, Telugu and mixed languages.
+app/translation.py      | Prepares translations for support message previews.
+app/drafts.py           | Prepares suggested replies for human support staff.
+app/handoff.py          | Summarizes a conversation and its sources for support.
+app/triage.py           | Classifies support messages by priority.
+app/order_reviews.py    | Handles sample order review requests and decisions.
+app/db.py               | Defines database tables and the database connection.
+app/seed.py             | Loads synthetic sample business data for the demo.
+app/config.py           | Reads application settings.
+app/security.py         | Contains account-related application helpers.
+
+WEB INTERFACE
+-------------
+app/static/index.html   | Defines the main web page and its screens.
+app/static/app.js       | Loads data, sends requests and updates the screens.
+app/static/styles.css   | Controls the page layout and visual styling.
+app/static/omniops.svg  | OmniOps logo graphic.
+
+SAMPLE BUSINESS DATA
+--------------------
+data/orders.csv         | Synthetic order records for the demo.
+data/policies.json      | Synthetic business policies used for retrieval.
+
+DEPLOYMENT FILES
+----------------
+deploy/README.md         | Explains the Google Cloud deployment setup.
+deploy/cloudbuild.yaml  | Defines the Cloud Build steps.
+deploy/cloudrun.yaml    | Cloud Run service deployment configuration.
+deploy/deploy.ps1       | Windows script for the deployment process.
+
+DOCUMENTATION AND SCREENSHOTS
+-----------------------------
+docs/CODE_WALKTHROUGH.md | Step-by-step explanation of the main code workflows.
+docs/OmniOps-Portfolio-Report.docx | Detailed Word portfolio report.
+docs/screenshots/desktop-tamil-policy.jpg | Desktop Tamil policy-answer example.
+docs/screenshots/postgres-tenglish-policy.png | Tenglish answer using local PostgreSQL.
+docs/screenshots/refund-review.png | Sample refund review screen.
+docs/screenshots/mobile-tamil-policy.jpg | Tamil policy answer on a mobile layout.
+docs/screenshots/mobile-orders.png | Sample orders on a mobile layout.
+
+TESTS
+-----
+tests/conftest.py             | Shared setup and fixtures for tests.
+tests/test_agents.py          | Checks agent routing and reply behavior.
+tests/test_drafts.py          | Checks suggested support replies.
+tests/test_external.py        | Checks optional external service integration.
+tests/test_gemini_transport.py | Checks the Gemini integration behavior.
+tests/test_human_support.py   | Checks the human support conversation flow.
+tests/test_integration.py     | Checks application workflows across components.
+tests/test_language_review.py | Checks language review records and processing.
+tests/test_languages.py       | Checks language detection examples.
+tests/test_order_reviews.py   | Checks sample order review workflows.
+tests/test_policy_language_content.py | Checks multilingual sample policy content.
+tests/test_sample_policy_chunks.py | Checks sample policy passage preparation.
+tests/test_translation.py     | Checks translation behavior.
+tests/test_triage.py          | Checks support priority classification.
+
+HELPER SCRIPTS
+--------------
+scripts/__init__.py           | Marks the scripts folder as a Python package.
+scripts/bootstrap.py          | Prepares the local application environment.
+scripts/dev.ps1               | Starts the local development application on Windows.
+scripts/local_postgres.py     | Manages the local PostgreSQL demo setup.
+scripts/import_data.py        | Imports business data into the application.
+scripts/reindex.py            | Rebuilds the document search index.
+scripts/initialize_priorities.py | Fills missing priorities on older open tickets.
+scripts/demo_workflow.py      | Runs a synthetic customer-to-support demonstration.
+scripts/check_order_reviews.py | Exercises sample order reviews in browser sessions.
+scripts/evaluate.py           | Runs the saved evaluation scenarios.
+scripts/evaluate_languages_live.py | Runs a bounded live language evaluation.
+scripts/language_review.py    | Prepares or processes language review worksheets.
+scripts/benchmark.py          | Measures response times against a running app.
+scripts/benchmark_local.py    | Measures a local synthetic workload.
+scripts/test_database.py      | Creates temporary databases for tests and evaluations.
+scripts/package_portfolio.py  | Builds a portable project archive.
+
+EVALUATION INPUTS AND REPORTS
+-----------------------------
+evaluation/cases.json           | Saved evaluation questions and expected results.
+evaluation/demo-workflow.json   | Recorded synthetic workflow results.
+evaluation/final-gemini.json    | Saved Gemini evaluation results.
+evaluation/final-postgres-offline.json | Saved PostgreSQL demo evaluation results.
+evaluation/final-sqlite-offline.json | Saved SQLite demo evaluation results.
+evaluation/live-language-20261222.json | Saved live language check results.
+evaluation/local-concurrent-20261222.json | Saved local concurrency measurements.
+evaluation/final-postgres-focused-tests.xml | PostgreSQL focused test report.
+evaluation/final-sqlite-tests.xml | SQLite test report.
+evaluation/fixes-postgres-tests.xml | PostgreSQL test report after fixes.
+evaluation/language-review-with-evidence.csv | Language examples with source evidence.
+evaluation/gemini-language-review.csv | AI-generated language review worksheet.
+evaluation/AI_LANGUAGE_REVIEW.md | Notes from a preliminary AI language review.
+evaluation/GEMINI_REVIEW.md      | Summary of the Gemini-assisted review.
+evaluation/LANGUAGE_REVIEW.md    | Tracks language review and human sign-off status.
+evaluation/LIVE_LANGUAGE_CHECK.md | Summary of the live language check.
+evaluation/LOCAL_COMPLETION.md   | Record of local completion work.
+evaluation/PORTFOLIO_VERIFICATION.md | Portfolio verification notes.
+evaluation/VERIFICATION.md       | Historical verification results.
+evaluation/decision.png          | Screenshot of a sample review decision.
+evaluation/orders-mobile.png     | Mobile order screen screenshot.
+evaluation/workspace-desktop.jpg | Desktop workspace screenshot.
+evaluation/workspace-mobile.jpg  | Mobile workspace screenshot.
+
+LANGUAGE REVIEW PACKS
+---------------------
+evaluation/reviewer-packs/README.md | Instructions for using the review packs.
+evaluation/reviewer-packs/en.csv    | English review examples.
+evaluation/reviewer-packs/hi.csv    | Hindi review examples.
+evaluation/reviewer-packs/ta.csv    | Tamil review examples.
+evaluation/reviewer-packs/te.csv    | Telugu review examples.
+evaluation/reviewer-packs/hi-en.csv | Hinglish review examples.
+evaluation/reviewer-packs/ta-en.csv | Tamil-English review examples.
+evaluation/reviewer-packs/te-en.csv | Telugu-English review examples.
+
+NOTE
+----
+The bundled orders and policies are synthetic. Saved evaluation files describe
+particular runs. AI language reviews do not establish native-speaker approval.
